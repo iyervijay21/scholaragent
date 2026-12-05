@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scholaragent"
+version = "0.1.0"
+description = "Multi-agent research assistant: plans, searches, reads, writes and verifies every citation."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Vijay Iyer" }]
+dependencies = ["httpx>=0.27", "numpy>=1.24", "pypdf>=4.0", "mcp>=1.2"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-asyncio>=0.23"]
+
+[project.scripts]
+scholaragent = "scholaragent.cli:main"
+scholaragent-mcp = "scholaragent.mcp_server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+scholaragent = ["skills/*/SKILL.md"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+pythonpath = ["src"]
